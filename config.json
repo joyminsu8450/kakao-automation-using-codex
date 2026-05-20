@@ -1,0 +1,29 @@
+{
+  "kmsg_path": "/opt/homebrew/bin/kmsg",
+  "watch": {
+    "chat": "개발자_스터디_모임",
+    "poll_interval_seconds": 0.5,
+    "keep_window": false,
+    "deep_recovery": false,
+    "trace_ax": false,
+    "room_chat_id": "chat_2b4e9e33aaa3"
+  },
+  "filters": {
+    "join_regexes": [
+      "^(?P<names>.+?님)(?:이 들어왔습니다|이 입장했습니다|이 참여했습니다|이 참가했습니다|을 초대했습니다|을 초대했어요)\\.?$"
+    ]
+  },
+  "actions": [
+    {
+      "type": "text",
+      "target": "room",
+      "template": "{names}님, 환영합니다. 공지 확인 부탁드려요."
+    }
+  ],
+  "dry_run": true,
+  "log_system_messages": true,
+  "dedupe_ttl_seconds": 86400,
+  "inter_action_delay_seconds": 1.0,
+  "restart_delay_seconds": 3.0,
+  "state_file": ".runtime/state.json"
+}
